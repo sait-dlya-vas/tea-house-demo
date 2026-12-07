@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="description" content="Портфолио-демо Марины Левой: адаптивная витрина с каталогом и фильтрами.">
+<title>Чайный дом · Демонстрационная витрина</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6efe1; color: #244236; font: 16px/1.65 Arial, sans-serif; }
+h1, h2 { color: #244236; font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+h1 { margin: 15px 0 22px; font-size: 68px; line-height: 1.1; }
+h2 { margin: 0 0 23px; font-size: 50px; line-height: 1.13; }
+h3, p { margin: 0; }
+h3 { font-size: 20px; line-height: 1.25; }
+img { max-width: 100%; display: block; }
+.section { width: min(calc(100% - 60px), 1116px); margin: 0 auto 108px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.intro { margin-top: 56px; }
+.eyebrow { color: #895730; font-size: 14px; font-weight: 700; text-transform: uppercase; }
+.lead { margin-bottom: 16px; }
+.hero-photo, .about-photo { width: 100%; object-fit: cover; border-radius: 16px; }
+.hero-photo { height: 395px; }
+.about-photo { aspect-ratio: 3 / 2; }
+.cta { display: inline-flex; align-items: center; min-height: 50px; padding: 10px 20px; color: white; background: #244638; border: 0; border-radius: 8px; font: inherit; text-decoration: none; cursor: pointer; }
+.cta:hover { background: #34604f; }
+:focus-visible { outline: 3px solid #80501e; outline-offset: 3px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.box { border: 1px solid #dfcdad; border-radius: 12px; background: #fffaf1; }
+.tip, .product { padding: 16px; }
+.tip { min-height: 170px; }
+.tip img { width: 48px; height: 48px; margin-bottom: 12px; }
+.tip p, .product h3 + p { margin-top: 6px; }
+.product { display: flex; flex-direction: column; align-items: flex-start; }
+.product img { width: 100%; height: 180px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; }
+.price { font-weight: 700; margin: auto 0 0; padding: 17px 0 16px; }
+.filters { border: 0; padding: 0; margin: 16px 0 12px; }
+.filters legend { padding: 0 2px; margin-bottom: 13px; }
+.options { display: flex; flex-wrap: wrap; gap: 12px; padding-left: 2px; }
+.options label { display: flex; align-items: center; gap: 7px; border: 1px solid #9d7e60; padding: 7px 12px; min-height: 44px; cursor: pointer; }
+.options input { margin: 0; }
+.accordion { display: grid; gap: 10px; }
+summary { cursor: pointer; padding: 16px; }
+details p { padding: 0 16px 16px; }
+.request { margin-bottom: 42px; }
+form { margin-top: 16px; max-width: 460px; }
+form label { display: block; }
+form input { display: block; width: 100%; min-height: 52px; padding: 9px 12px; border: 1px solid #a6957a; border-radius: 5px; margin-bottom: 11px; font: inherit; }
+#form-result { margin-top: 12px; }
+.closing { background: #e8dcc4; width: min(100%, 1200px); padding: 52px 42px 46px; margin-bottom: 0; }
+.closing p { margin-bottom: 16px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 959px) {
+  h1 { font-size: 50px; }
+  h2 { font-size: 40px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { margin-bottom: 82px; }
+  .intro { margin-top: 42px; }
+  .request { margin-bottom: 42px; }
+  .closing { margin-bottom: 0; padding: 42px 30px; }
+}
+@media (max-width: 639px) {
+  h1 { font-size: 42px; }
+  h2 { font-size: 34px; }
+  .section { width: calc(100% - 40px); margin-bottom: 62px; }
+  .intro { margin-top: 30px; }
+  .split, .grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-photo { height: 245px; }
+  #about { gap: 50px; }
+  .request { margin-bottom: 32px; }
+  .closing { width: 100%; padding: 32px 20px; margin-bottom: 0; }
+}
+.demo-note { margin: 0 0 20px; font-size: 15px; }
+.cta, .accordion summary { min-height: 44px; }
+.options label { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<main>
+<section id="intro" class="section split intro"><div><p class="eyebrow">Чайный дом · Демонстрационная витрина</p><h1>Чай в своём<br>темпе</h1><p class="lead">Выберите чай по вкусу и познакомьтесь с новыми сортами.</p><p class="demo-note">Демонстрационный проект для портфолио. Заказы и оплата недоступны.</p><a class="cta" href="#catalog">Смотреть каталог</a></div><img class="hero-photo" src="images/hero.webp" alt="Чайник и чашка чая"></section>
+<section id="guide" class="section "><h2>Как выбрать чай</h2><div class="grid"><article class="box tip"><img src="images/taste-jasmine.svg" alt=""><h3>По вкусу</h3><p>Цветочные, свежие и древесные ноты.</p></article><article class="box tip"><img src="images/taste-cup.svg" alt=""><h3>По фасовке</h3><p>Вес указан у каждого сорта.</p></article><article class="box tip"><img src="images/taste-leaves.svg" alt=""><h3>Для знакомства</h3><p>Начните с небольшого набора.</p></article></div></section>
+<section id="catalog" class="section "><h2>Каталог чая</h2><div class="grid" id="tea-list"><article class="box product" data-category="puer"><img src="images/puer-01.webp" alt="Шу пуэр"><h3>Шу пуэр</h3><p>Какао и фундук · 100&nbsp;г</p><p class="price">4 200&nbsp;₸</p><a class="cta" href="#request">Оставить заявку</a></article><article class="box product" data-category="puer"><img src="images/puer-02.webp" alt="Шэн пуэр"><h3>Шэн пуэр</h3><p>Абрикос и терпкость · 50&nbsp;г</p><p class="price">3 500&nbsp;₸</p><a class="cta" href="#request">Оставить заявку</a></article><article class="box product" data-category="oolong"><img src="images/oolong-01.webp" alt="Те Гуань Инь"><h3>Те Гуань Инь</h3><p>Сирень и мёд · 50&nbsp;г</p><p class="price">3 200&nbsp;₸</p><a class="cta" href="#request">Оставить заявку</a></article><article class="box product" data-category="oolong"><img src="images/oolong-02.webp" alt="Да Хун Пао"><h3>Да Хун Пао</h3><p>Орех и минеральные ноты · 50&nbsp;г</p><p class="price">3 900&nbsp;₸</p><a class="cta" href="#request">Оставить заявку</a></article><article class="box product" data-category="other"><img src="images/green-01.webp" alt="Лунцзин"><h3>Лунцзин</h3><p>Зелень и семечки · 50&nbsp;г</p><p class="price">3 400&nbsp;₸</p><a class="cta" href="#request">Оставить заявку</a></article><article class="box product" data-category="other"><img src="images/white-01.webp" alt="Белый пион"><h3>Белый пион</h3><p>Груша и полевые цветы · 40&nbsp;г</p><p class="price">3 800&nbsp;₸</p><a class="cta" href="#request">Оставить заявку</a></article></div></section>
+<section id="categories" class="section "><h2>Выберите категорию</h2><p>Фильтр меняет карточки в каталоге выше.</p><fieldset class="filters"><legend>Категории</legend><div class="options"><label><input type="radio" name="category" value="all" checked aria-controls="tea-list"> Весь чай</label><label><input type="radio" name="category" value="puer" aria-controls="tea-list"> Пуэры</label><label><input type="radio" name="category" value="oolong" aria-controls="tea-list"> Улуны</label></div></fieldset><p class="visually-hidden" id="filter-status" role="status"></p><a class="cta" href="#catalog">К каталогу</a></section>
+<section id="about" class="section split"><div><h2>О Чайном доме</h2><p>Учебная витрина показывает, как описывать вкус, сравнивать фасовки и выбирать чай для себя или в подарок.</p></div><img class="about-photo" src="images/gift-scene.webp" alt="Подарочная коробка с чаем"></section>
+<section id="faq" class="section "><h2>Частые вопросы</h2><div class="accordion"><details class="box"><summary>С какого чая начать?</summary><p>Если вы ещё не знаете, какой вкус предпочитаете, попробуйте небольшой набор.</p></details><details class="box"><summary>Как сравнить сорта?</summary><p>Сравните вкусовые ноты и фасовку на карточках.</p></details><details class="box"><summary>Какие цены указаны?</summary><p>Цены указаны в тенге за вес, отмеченный в карточке.</p></details><details class="box"><summary>Можно заказать набор?</summary><p>Набор представлен как пример. Реальные заказы на учебной странице не принимаются.</p></details><details class="box"><summary>Принимаются ли реальные заказы?</summary><p>Витрина учебная. Форма показывает проверку полей без передачи данных.</p></details></div></section>
+<section id="request" class="section request"><h2>Оставьте учебную заявку</h2><p>Используйте вымышленные имя и адрес. Поля проверяются в браузере без сохранения и передачи данных.</p><form id="demo-form" autocomplete="off" aria-label="Учебная заявка"><label for="visitor">Имя</label><input id="visitor" autocomplete="off" required><label for="email">Электронная почта</label><input id="email" type="email" autocomplete="email" required><button class="cta" type="submit" disabled>Проверить заявку</button><p id="form-result" role="status" hidden></p></form></section>
+<section id="closing" class="section closing"><h2>Найдите свой чай</h2><p>Вернитесь в каталог и сравните сорта по вкусу.</p><a class="cta" href="#catalog">К каталогу</a></section>
+</main>
+<script>
+const categoryInputs = document.querySelectorAll('[name="category"]');
+const products = [...document.querySelectorAll('[data-category]')];
+function updateProducts(category) {
+  for (const product of products) {
+    product.hidden = category !== 'all' && product.dataset.category !== category;
+  }
+  document.getElementById('filter-status').textContent =
+    'Показано товаров: ' + products.filter(product => !product.hidden).length;
+}
+for (const input of categoryInputs) {
+  input.addEventListener('change', () => updateProducts(input.value));
+}
+updateProducts(document.querySelector('[name="category"]:checked').value);
+
+const form = document.getElementById('demo-form');
+const visitor = document.getElementById('visitor');
+const result = document.getElementById('form-result');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  visitor.setCustomValidity(visitor.value.trim() ? '' : 'Введите имя.');
+  if (!form.reportValidity()) return;
+  result.hidden = false;
+  result.textContent = 'Поля заполнены верно. Учебная заявка не отправлена.';
+});
+form.addEventListener('input', () => {
+  visitor.setCustomValidity('');
+  result.hidden = true;
+});
+form.querySelector('button').disabled = false;
+</script>
+</body>
+</html>
